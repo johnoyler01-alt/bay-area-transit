@@ -52,6 +52,7 @@ export function Charts() {
       transition={{ duration: 0.6 }}
       className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8"
     >
+      {/* Ridership Trend */}
       <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
         <h3 className="text-lg font-semibold text-white mb-4">
           Ridership Trend
@@ -83,6 +84,7 @@ export function Charts() {
         </div>
       </div>
 
+      {/* Delays by Route */}
       <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10">
         <h3 className="text-lg font-semibold text-white mb-4">
           Delays by Route
@@ -114,6 +116,7 @@ export function Charts() {
         </div>
       </div>
 
+      {/* Mode Share */}
       <div className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-white/10 lg:col-span-2">
         <h3 className="text-lg font-semibold text-white mb-4">Mode Share</h3>
         <p className="text-sm text-zinc-400 mb-4">
@@ -122,26 +125,23 @@ export function Charts() {
         <div className="h-72 flex items-center justify-center">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-  <Pie
-    data={modeShareData}
-    cx="50%"
-    cy="50%"
-    labelLine={false}
-    label={({ name, percent }) => {
-      const pct = percent || 0;
-      return `${name} (${(pct * 100).toFixed(0)}%)`;
-    }}
-    outerRadius={80}
-    fill="#8884d8"
-    dataKey="value"
-  >
-    {modeShareData.map((entry, index) => (
-      <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
-    ))}
-  </Pie>
-  <Tooltip contentStyle={{ backgroundColor: "#1a1a1a", border: "1px solid #333" }} labelStyle={{ color: "white" }} />
-</PieChart>
-
+              <Pie
+                data={modeShareData}
+                cx="50%"
+                cy="50%"
+                labelLine={false}
+                label={({ name, percent }) => {
+                  const pct = percent || 0;
+                  return `${name} (${(pct * 100).toFixed(0)}%)`;
+                }}
+                outerRadius={80}
+                fill="#8884d8"
+                dataKey="value"
+              >
+                {modeShareData.map((entry, index) => (
+                  <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
+                ))}
+              </Pie>
               <Tooltip
                 contentStyle={{
                   backgroundColor: "#1a1a1a",
