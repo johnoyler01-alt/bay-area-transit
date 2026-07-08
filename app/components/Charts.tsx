@@ -122,22 +122,26 @@ export function Charts() {
         <div className="h-72 flex items-center justify-center">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
-              <Pie
-                data={modeShareData}
-                cx="50%"
-                cy="50%"
-                labelLine={false}
-                label={({ name, percent }) =>
-                  `${name} (${(percent * 100).toFixed(0)}%)`
-                }
-                outerRadius={80}
-                fill="#8884d8"
-                dataKey="value"
-              >
-                {modeShareData.map((entry, index) => (
-                  <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
-                ))}
-              </Pie>
+  <Pie
+    data={modeShareData}
+    cx="50%"
+    cy="50%"
+    labelLine={false}
+    label={({ name, percent }) => {
+      const pct = percent || 0;
+      return `${name} (${(pct * 100).toFixed(0)}%)`;
+    }}
+    outerRadius={80}
+    fill="#8884d8"
+    dataKey="value"
+  >
+    {modeShareData.map((entry, index) => (
+      <Cell key={entry.name} fill={COLORS[index % COLORS.length]} />
+    ))}
+  </Pie>
+  <Tooltip contentStyle={{ backgroundColor: "#1a1a1a", border: "1px solid #333" }} labelStyle={{ color: "white" }} />
+</PieChart>
+
               <Tooltip
                 contentStyle={{
                   backgroundColor: "#1a1a1a",
